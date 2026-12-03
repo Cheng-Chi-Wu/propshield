@@ -1,0 +1,2 @@
+property_id,property_name,address,lat,lng,building_type,year_built,stories,total_sqft,replacement_cost_usd
+PROP-001,Blueprint example (location not verified),"1420 N Altadena Dr, Pasadena, CA 91107",34.1706,-118.1318,Multifamily,1974,2,21500,5375000

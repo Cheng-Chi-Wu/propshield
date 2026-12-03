@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local environment and editor files
+.env
+.env.local
+.DS_Store
+.claude/
+
+# Spatial layers: about 1.2 GB, rebuilt with the prep commands in README.md
+backend/data/
+
+# Local logs and drafts
+backend/install.log
+LINKEDIN-POST.md

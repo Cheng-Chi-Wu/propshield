@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+  background-color: #f2f4f1;
+  color: #1b2a35;
+}
+
+body {
+  font-feature-settings: 'tnum' 1; /* tabular figures: scores and dollars align */
+}
+
+:focus-visible {
+  outline: 2px solid #1f5f9e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* MapLibre controls in the workstation palette */
+.maplibregl-ctrl-group {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  border: 1px solid #cbd4d6;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+/* An opened attribution stays clear of the scale bar in the bottom-left corner. */
+.maplibregl-ctrl-bottom-right {
+  max-width: calc(100% - 150px);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #memo-print,
+  #memo-print * {
+    visibility: visible;
+  }
+  #memo-print {
+    position: absolute;
+    inset: 0;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "request_metadata": {
+    "portfolio_name": "Acquisition Portfolio",
+    "evaluated_at": "2026-11-22T07:54:52.117844Z",
+    "total_properties": 1
+  },
+  "properties": [
+    {
+      "property_id": "PROP-001",
+      "property_name": "Blueprint example (location not verified)",
+      "address": "1420 N Altadena Dr, Pasadena, CA 91107",
+      "coordinates": {
+        "lat": 34.1706,
+        "lng": -118.1318
+      },
+      "building_attributes": {
+        "building_type": "Multifamily",
+        "year_built": 1974,
+        "stories": 2,
+        "total_sqft": 21500.0,
+        "replacement_cost_usd": 5375000.0
+      },
+      "spatial_metrics": {},
+      "risk_scores": null,
+      "capex_mitigation_actions": [],
+      "status": "pending_data",
+      "warnings": [
+        "Muse spatial_lookup and Claude risk_engine are not connected; risk assessment pending."
+      ],
+      "provenance": {
+        "geocoding": "User-supplied coordinates; not independently verified"
+      }
+    }
+  ]
+}

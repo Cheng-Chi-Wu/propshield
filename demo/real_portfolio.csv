@@ -1,0 +1,7 @@
+property_id,property_name,address,lat,lng,building_type,year_built,stories,total_sqft,replacement_cost_usd
+REAL-001,Blueprint example address (hypothetical building),"1420 N Altadena Dr, Pasadena, CA 91107",,,Multifamily,1974,2,21500,5375000
+REAL-002,Downtown Pasadena (hypothetical building),"100 N Garfield Ave, Pasadena, CA 91101",,,Retail,1965,3,40000,12000000
+REAL-003,Arroyo Seco / Rose Bowl area (hypothetical building),"1001 Rose Bowl Dr, Pasadena, CA 91103",,,Retail,1985,1,25000,6000000
+REAL-004,Eaton Canyon foothill (hypothetical building),"1750 N Altadena Dr, Pasadena, CA 91107",,,Multifamily,1978,2,16000,4200000
+REAL-005,Altadena Lake Ave corridor (hypothetical building),"2260 N Lake Ave, Altadena, CA 91001",,,Retail,1958,1,12000,3000000
+REAL-006,JPL foothill area (hypothetical building),"4800 Oak Grove Dr, Pasadena, CA 91109",,,Warehouse,1995,1,60000,9000000

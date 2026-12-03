@@ -1,0 +1,346 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "hazard": {
+          "title": "Hazard",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "estimated_capex_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Capex Usd"
+        },
+        "underwriting_impact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underwriting Impact"
+        }
+      },
+      "required": [
+        "code",
+        "hazard",
+        "action"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Building": {
+      "additionalProperties": false,
+      "properties": {
+        "building_type": {
+          "default": "Multifamily",
+          "enum": [
+            "Multifamily",
+            "Warehouse",
+            "Retail"
+          ],
+          "title": "Building Type",
+          "type": "string"
+        },
+        "year_built": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1700,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year Built"
+        },
+        "stories": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stories"
+        },
+        "total_sqft": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Sqft"
+        },
+        "replacement_cost_usd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replacement Cost Usd"
+        }
+      },
+      "title": "Building",
+      "type": "object"
+    },
+    "Coordinates": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lng": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lng",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ],
+      "title": "Coordinates",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "portfolio_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Portfolio Name",
+          "type": "string"
+        },
+        "evaluated_at": {
+          "format": "date-time",
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "total_properties": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Total Properties",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "portfolio_name",
+        "evaluated_at",
+        "total_properties"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "Property": {
+      "additionalProperties": false,
+      "properties": {
+        "property_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Property Id",
+          "type": "string"
+        },
+        "property_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Property Name",
+          "type": "string"
+        },
+        "address": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Address",
+          "type": "string"
+        },
+        "coordinates": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Coordinates"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "building_attributes": {
+          "$ref": "#/$defs/Building"
+        },
+        "spatial_metrics": {
+          "additionalProperties": true,
+          "title": "Spatial Metrics",
+          "type": "object"
+        },
+        "risk_scores": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Scores"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "capex_mitigation_actions": {
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "title": "Capex Mitigation Actions",
+          "type": "array"
+        },
+        "status": {
+          "default": "pending_data",
+          "enum": [
+            "evaluated",
+            "pending_data",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "provenance": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "property_id",
+        "property_name",
+        "address"
+      ],
+      "title": "Property",
+      "type": "object"
+    },
+    "Scores": {
+      "additionalProperties": false,
+      "properties": {
+        "flood_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Flood Score",
+          "type": "number"
+        },
+        "wildfire_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Wildfire Score",
+          "type": "number"
+        },
+        "wind_hail_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Wind Hail Score",
+          "type": "number"
+        },
+        "composite_risk_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Composite Risk Score",
+          "type": "number"
+        },
+        "insurance_friction_tier": {
+          "enum": [
+            "LOW",
+            "ELEVATED",
+            "HIGH"
+          ],
+          "title": "Insurance Friction Tier",
+          "type": "string"
+        },
+        "estimated_premium_multiplier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Premium Multiplier"
+        }
+      },
+      "required": [
+        "flood_score",
+        "wildfire_score",
+        "wind_hail_score",
+        "composite_risk_score",
+        "insurance_friction_tier"
+      ],
+      "title": "Scores",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Property"
+      },
+      "minItems": 1,
+      "maxItems": 500,
+      "title": "Properties"
+    }
+  },
+  "required": [
+    "request_metadata",
+    "properties"
+  ],
+  "title": "Portfolio",
+  "type": "object"
+}

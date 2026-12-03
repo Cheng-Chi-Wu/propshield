@@ -1,0 +1,7 @@
+property_id,property_name,address,lat,lng,building_type,year_built,stories,total_sqft,replacement_cost_usd
+PROP-001,Oakwood 24-Unit Apartments (blueprint example),"1420 N Altadena Dr, Pasadena, CA 91107",34.1706,-118.1318,Multifamily,1974,2,21500,5375000
+PROP-002,Creekside Warehouse (AE flood strip),"Sample site S, Pasadena, CA 91107",34.1586,-118.1250,Warehouse,1988,1,42000,6300000
+PROP-003,Foothill Retail Center (Very High FHSZ),"Sample site N, Pasadena, CA 91107",34.1850,-118.1200,Retail,2012,1,18000,4500000
+PROP-004,Mesa Garden Apartments (Moderate FHSZ),"Sample site SE, Pasadena, CA 91107",34.1620,-118.1150,Multifamily,2016,3,30000,8100000
+PROP-005,Outside sample coverage,"Somewhere, Glendale, CA 91203",34.3000,-118.2500,Multifamily,1990,2,12000,3000000
+PROP-006,Missing year built,"Sample site W, Pasadena, CA 91107",34.1700,-118.1450,Retail,,1,9000,2000000

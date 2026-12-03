@@ -1,0 +1,11 @@
+property_id,property_name,address,lat,lng,building_type,year_built,stories,total_sqft,replacement_cost_usd
+LA-001,Downtown LA civic center (hypothetical building),"200 N Spring St, Los Angeles, CA 90012",,,Retail,1960,4,60000,18000000
+LA-002,Koreatown Wilshire corridor (hypothetical building),"3500 Wilshire Blvd, Los Angeles, CA 90010",,,Multifamily,1972,5,48000,14400000
+LA-003,Pacific Palisades Sunset Blvd (hypothetical building),"15200 Sunset Blvd, Pacific Palisades, CA 90272",,,Retail,1968,2,14000,4200000
+LA-004,Malibu Pacific Coast Hwy (hypothetical building),"23200 Pacific Coast Hwy, Malibu, CA 90265",,,Retail,1982,2,16800,6720000
+LA-005,Marina del Rey waterfront (hypothetical building),"4101 Admiralty Way, Marina Del Rey, CA 90292",,,Multifamily,1975,3,36000,10800000
+LA-006,Long Beach port logistics (hypothetical building),"1 World Trade Center, Long Beach, CA 90831",,,Warehouse,1990,1,80000,12000000
+LA-007,Santa Clarita Valencia (hypothetical building),"23920 Valencia Blvd, Santa Clarita, CA 91355",,,Retail,1998,2,30000,7500000
+LA-008,Eaton Canyon foothill (hypothetical building),"1750 N Altadena Dr, Pasadena, CA 91107",,,Multifamily,1978,2,16000,4200000
+LA-009,Lancaster Antelope Valley (hypothetical building),"44933 Fern Ave, Lancaster, CA 93534",,,Warehouse,2005,1,50000,6000000
+LA-010,Compton Willowbrook (hypothetical building),"205 S Willowbrook Ave, Compton, CA 90220",,,Multifamily,1964,2,20000,5000000
